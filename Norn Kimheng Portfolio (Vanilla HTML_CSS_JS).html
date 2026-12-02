@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORN KIMHENG — Data Science, Engineering & Full-Stack Portfolio</title>
+
+  <!-- Google Fonts: Barlow Condensed (Display), Inter (Body), JetBrains Mono (Tech Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ========================================================================
+       1. DESIGN TOKENS & CSS VARIABLES
+       ======================================================================== */
+    :root {
+      --bg-light: #F2F5F8;
+      --bg-dark: #070B1E;
+      --ink-primary: #0A1128;
+      --ink-muted: #4B5563;
+      --ink-light: #F8FAFC;
+      --ink-light-muted: #94A3B8;
+      --accent-teal: #0D7A8A;
+      --accent-teal-hover: #0F8D9F;
+      --accent-gold: #F4C83D;
+      --border-subtle: rgba(10, 17, 40, 0.12);
+      --border-dark-subtle: rgba(255, 255, 255, 0.14);
+
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --container-max: 1080px;
+      --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-med: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ========================================================================
+       2. RESET & BASE STYLES
+       ======================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-light);
+      color: var(--ink-primary);
+    }
+
+    body {
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img,
+    svg,
+    canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ========================================================================
+       3. TYPOGRAPHY & SHARED LAYOUT UTILITIES
+       ======================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.96;
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .text-teal {
+      color: var(--accent-teal);
+    }
+
+    .text-gold {
+      color: var(--accent-gold);
+    }
+
+    .text-muted {
+      color: var(--ink-muted);
+    }
+
+    .text-light-muted {
+      color: var(--ink-light-muted);
+    }
+
+    /* Section Surfaces & Topographic Background Layer */
+    .section {
+      position: relative;
+      overflow: hidden;
+      padding-block: 4.5rem;
+    }
+
+    .section-light {
+      background-color: var(--bg-light);
+      color: var(--ink-primary);
+    }
+
+    .section-dark {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+    }
+
+    .topo-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.9;
+    }
+
+    .topo-bg svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ========================================================================
+       4. SIGNATURE CORNER-BRACKET BOX (.bracket-box)
+       Crisp 1.5px L-shaped brackets at all 4 corners with no full outer border
+       ======================================================================== */
+    .bracket-box {
+      position: relative;
+      padding: 1.35rem;
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(4px);
+      border-radius: 2px;
+      --bracket-color: var(--ink-primary);
+      --bracket-size: 13px;
+    }
+
+    .bracket-box.dark-box {
+      background: rgba(255, 255, 255, 0.03);
+      --bracket-color: rgba(255, 255, 255, 0.52);
+    }
+
+    .bracket-box::before,
+    .bracket-box::after,
+    .bracket-box > .bracket-bl,
+    .bracket-box > .bracket-br {
+      content: '';
+      position: absolute;
+      width: var(--bracket-size);
+      height: var(--bracket-size);
+      pointer-events: none;
+    }
+
+    /* Top-Left */
+    .bracket-box::before {
+      top: 0;
+      left: 0;
+      border-top: 1.5px solid var(--bracket-color);
+      border-left: 1.5px solid var(--bracket-color);
+    }
+
+    /* Top-Right */
+    .bracket-box::after {
+      top: 0;
+      right: 0;
+      border-top: 1.5px solid var(--bracket-color);
+      border-right: 1.5px solid var(--bracket-color);
+    }
+
+    /* Bottom-Left & Bottom-Right helper spans */
+    .bracket-bl {
+      bottom: 0;
+      left: 0;
+      border-bottom: 1.5px solid var(--bracket-color);
+      border-left: 1.5px solid var(--bracket-color);
+    }
+
+    .bracket-br {
+      bottom: 0;
+      right: 0;
+      border-bottom: 1.5px solid var(--bracket-color);
+      border-right: 1.5px solid var(--bracket-color);
+    }
+
+    /* ========================================================================
+       5. CHAMFERED TEAL CTA BUTTON (.btn-chamfer) & BADGES
+       ======================================================================== */
+    .btn-chamfer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.45rem;
+      background-color: var(--accent-teal);
+      color: #FFFFFF;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      clip-path: polygon(
+        10px 0,
+        100% 0,
+        100% calc(100% - 10px),
+        calc(100% - 10px) 100%,
+        0 100%,
+        0 10px
+      );
+      transition: transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .btn-chamfer:hover {
+      background-color: var(--accent-teal-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-chamfer:active {
+      transform: translateY(0);
+    }
+
+    .chamfer-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.95rem;
+      background-color: var(--accent-gold);
+      color: var(--ink-primary);
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      clip-path: polygon(
+        8px 0,
+        100% 0,
+        100% calc(100% - 8px),
+        calc(100% - 8px) 100%,
+        0 100%,
+        0 8px
+      );
+      box-shadow: 0 8px 20px rgba(7, 11, 30, 0.2);
+    }
+
+    /* ========================================================================
+       6. FLOATING FROSTED-GLASS PILL NAVBAR & MOBILE DRAWER
+       ======================================================================== */
+    .nav-wrapper {
+      position: fixed;
+      top: 1rem;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding-inline: 1rem;
+      pointer-events: none;
+    }
+
+    .nav-bar {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .nav-pill {
+      pointer-events: auto;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 8px 26px rgba(10, 17, 40, 0.08);
+      transition: background var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .nav-pill.scrolled {
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 32px rgba(10, 17, 40, 0.12);
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(10, 17, 40, 0.78);
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-teal);
+    }
+
+    .nav-cta-mini {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: background var(--transition-fast);
+    }
+
+    .nav-cta-mini:hover {
+      background: var(--accent-teal);
+    }
+
+    .hamburger-btn {
+      pointer-events: auto;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 8px 24px rgba(10, 17, 40, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .hamburger-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--ink-primary);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    .hamburger-btn.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger-btn.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger-btn.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-drawer {
+      pointer-events: auto;
+      max-width: var(--container-max);
+      margin: 0.75rem auto 0;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 18px 42px rgba(10, 17, 40, 0.14);
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: max-height 0.35s ease, opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .mobile-drawer.open {
+      max-height: 360px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(13, 122, 138, 0.09);
+      color: var(--accent-teal);
+    }
+
+    /* ========================================================================
+       7. HERO SECTION & INTERACTIVE PORTRAIT STAGE
+       ======================================================================== */
+    .hero {
+      padding-top: 6.75rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .hero-name {
+      text-align: center;
+      font-size: clamp(3.1rem, 9.5vw, 5.25rem);
+      color: var(--ink-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .portrait-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-block: 0.75rem 1.5rem;
+    }
+
+    .portrait-stage {
+      position: relative;
+      width: min(300px, 78vw);
+      height: min(335px, 86vw);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Glowing Aura Ring */
+    .aura-ring {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      background: radial-gradient(
+        circle,
+        rgba(13, 122, 138, 0.45) 0%,
+        rgba(244, 200, 61, 0.28) 44%,
+        rgba(242, 245, 248, 0) 72%
+      );
+      filter: blur(20px);
+      z-index: 0;
+    }
+
+    .aura-orbit {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(13, 122, 138, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      z-index: 0;
+    }
+
+    .portrait-stage.aura-active .aura-ring {
+      opacity: 1;
+      transform: scale(1.1);
+      animation: auraPulse 4s ease-in-out infinite;
+    }
+
+    .portrait-stage.aura-active .aura-orbit {
+      opacity: 1;
+      animation: spinSlow 18s linear infinite;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% {
+        transform: scale(1.06);
+        opacity: 0.78;
+      }
+      50% {
+        transform: scale(1.14);
+        opacity: 1;
+      }
+    }
+
+    @keyframes spinSlow {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .portrait-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      transition: filter 0.45s ease;
+    }
+
+    .portrait-stage.aura-active .portrait-frame {
+      filter: drop-shadow(0 0 18px rgba(13, 122, 138, 0.35)) contrast(1.04) saturate(1.08);
+    }
+
+    /* Soft bottom fade blending portrait into bento cards */
+    .portrait-frame::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46px;
+      background: linear-gradient(to bottom, rgba(242, 245, 248, 0), var(--bg-light));
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    #defaultPortraitSvg,
+    #portraitCanvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    #portraitCanvas {
+      display: none;
+      border-radius: 16px;
+    }
+
+    /* Interactive Portrait Toolbar */
+    .portrait-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+      z-index: 5;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(10, 17, 40, 0.16);
+      background: rgba(255, 255, 255, 0.88);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .tool-btn:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    .tool-btn.active {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #FFFFFF;
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Hero Bento Row */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .bento-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 4.2vw, 2rem);
+      font-weight: 800;
+      line-height: 1.06;
+      margin-top: 0.45rem;
+      color: var(--ink-primary);
+    }
+
+    .bento-sub {
+      margin-top: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .sparkline-wrap {
+      margin-top: 0.85rem;
+      width: 100%;
+    }
+
+    /* At a Glance Strip */
+    .glance-box {
+      margin-top: 0.85rem;
+    }
+
+    .glance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .glance-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 6vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1;
+      margin-top: 0.25rem;
+      color: var(--ink-primary);
+    }
+
+    /* Bottom Hero Bar */
+    .hero-footer-bar {
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .hero-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-primary);
+    }
+
+    .aura-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      padding: 0.35rem 0.5rem;
+      border-radius: 10px;
+      transition: background var(--transition-fast);
+    }
+
+    .aura-switch-btn:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .aura-switch-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-primary);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all var(--transition-fast);
+    }
+
+    .aura-switch-btn.active .aura-switch-icon {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #FFFFFF;
+      box-shadow: 0 0 18px rgba(13, 122, 138, 0.4);
+    }
+
+    .view-projects-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.25rem;
+      border: 1.5px solid rgba(13, 122, 138, 0.65);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--accent-teal);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      transition: all var(--transition-fast);
+    }
+
+    .view-projects-btn:hover {
+      background: var(--accent-teal);
+      color: #FFFFFF;
+    }
+
+    /* ========================================================================
+       8. SECTION HEADERS & ABOUT SECTION
+       ======================================================================== */
+    .section-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .section-title {
+      font-size: clamp(2.85rem, 8vw, 4.35rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .about-copy {
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .about-lead {
+      font-size: clamp(1.18rem, 2.6vw, 1.48rem);
+      line-height: 1.55;
+      color: #FFFFFF;
+    }
+
+    .about-sub {
+      font-size: clamp(1rem, 2.1vw, 1.18rem);
+      line-height: 1.65;
+      color: var(--ink-light-muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .about-card-val {
+      margin-top: 0.6rem;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+
+    /* ========================================================================
+       9. ACHIEVEMENTS & HIGHLIGHTS CAROUSEL
+       ======================================================================== */
+    .carousel-card {
+      padding: 1.25rem;
+    }
+
+    .carousel-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .carousel-visual-wrap {
+      position: relative;
+    }
+
+    .carousel-ribbon {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      z-index: 6;
+    }
+
+    .carousel-banner {
+      position: relative;
+      height: 235px;
+      background: var(--bg-dark);
+      overflow: hidden;
+      clip-path: polygon(
+        14px 0,
+        100% 0,
+        100% calc(100% - 14px),
+        calc(100% - 14px) 100%,
+        0 100%,
+        0 14px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .carousel-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(7, 11, 30, 0.65);
+      color: #FFFFFF;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: background var(--transition-fast);
+    }
+
+    .carousel-arrow:hover {
+      background: var(--accent-teal);
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(7, 11, 30, 0.58);
+      backdrop-filter: blur(8px);
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .carousel-dot.active {
+      width: 26px;
+      background: var(--accent-gold);
+    }
+
+    .highlight-title {
+      font-size: clamp(2.1rem, 5.5vw, 3rem);
+      color: var(--ink-primary);
+      margin-top: 0.35rem;
+    }
+
+    .highlight-subtitle {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      letter-spacing: 0.02em;
+      margin-top: 0.2rem;
+    }
+
+    .highlight-desc {
+      margin-top: 0.9rem;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .highlight-meta {
+      margin-top: 1.25rem;
+      padding-block: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .meta-val {
+      margin-top: 0.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.15rem;
+    }
+
+    .tag-pill {
+      padding: 0.32rem 0.65rem;
+      border: 1px solid rgba(10, 17, 40, 0.16);
+      background: rgba(255, 255, 255, 0.8);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .highlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 1.35rem;
+    }
+
+    .link-underline {
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(10, 17, 40, 0.35);
+      padding-bottom: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .link-underline:hover {
+      color: var(--accent-teal);
+      border-color: var(--accent-teal);
+    }
+
+    /* ========================================================================
+       10. SKILLS SECTION (4 CORNER-BRACKETED CARDS + TECH BADGES)
+       ======================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+
+    .skill-card-title {
+      font-size: clamp(1.9rem, 4.5vw, 2.35rem);
+      color: var(--ink-primary);
+      margin-top: 0.35rem;
+    }
+
+    .skill-card-desc {
+      margin-top: 0.6rem;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.35rem;
+    }
+
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.5rem 0.8rem;
+      background: #FFFFFF;
+      border: 1px solid rgba(10, 17, 40, 0.13);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      box-shadow: 0 1px 2px rgba(10, 17, 40, 0.03);
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .tech-badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-teal);
+    }
+
+    .tech-badge svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ========================================================================
+       11. PROJECTS SECTION (FILTERABLE GRID)
+       ======================================================================== */
+    .projects-top {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 0.95rem;
+      border: 1px solid rgba(10, 17, 40, 0.18);
+      background: rgba(255, 255, 255, 0.82);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    .filter-btn.active {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .project-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .project-title {
+      font-size: 1.65rem;
+      margin-top: 0.6rem;
+      color: var(--ink-primary);
+      transition: color var(--transition-fast);
+    }
+
+    .project-card:hover .project-title {
+      color: var(--accent-teal);
+    }
+
+    .project-desc {
+      margin-top: 0.55rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .project-footer {
+      margin-top: 1.25rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ========================================================================
+       12. CONTACT & FOOTER SECTION (DARK NAVY)
+       ======================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .email-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--border-dark-subtle);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .copy-btn {
+      padding: 0.5rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border-dark-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent-teal);
+      background: rgba(13, 122, 138, 0.16);
+    }
+
+    /* Message Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--border-dark-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--accent-teal);
+    }
+
+    .form-textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-status {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      min-height: 1.25rem;
+    }
+
+    .footer-bottom {
+      margin-top: 3.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-dark-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-light-muted);
+    }
+
+    /* ========================================================================
+       13. MODAL & TOAST NOTIFICATION
+       ======================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(7, 11, 30, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 650px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-light);
+      padding: 1.5rem;
+      transform: translateY(14px);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      cursor: pointer;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+    }
+
+    .modal-list {
+      margin-top: 0.65rem;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 300;
+      padding: 0.8rem 1.2rem;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      border-left: 3px solid var(--accent-gold);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      box-shadow: 0 12px 30px rgba(7, 11, 30, 0.35);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ========================================================================
+       14. SCROLL REVEAL ANIMATION
+       ======================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========================================================================
+       15. RESPONSIVE BREAKPOINTS (TABLET & DESKTOP)
+       ======================================================================== */
+    @media (min-width: 768px) {
+      .section {
+        padding-block: 6rem;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-cta-mini {
+        display: inline-flex;
+      }
+
+      .hamburger-btn,
+      .mobile-drawer {
+        display: none;
+      }
+
+      .hero-footer-bar {
+        grid-template-columns: 1fr auto 1fr;
+      }
+
+      .hero-footer-bar > :last-child {
+        justify-self: end;
+      }
+
+      .about-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .carousel-layout {
+        grid-template-columns: 5fr 6fr;
+        gap: 2.25rem;
+      }
+
+      .carousel-banner {
+        height: 295px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-top {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr 1.15fr;
+        gap: 2.25rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================================================================
+       FLOATING FROSTED-GLASS PILL NAVBAR
+       ====================================================================== -->
+  <header class="nav-wrapper">
+    <div class="nav-bar">
+      <nav class="nav-pill" id="navPill" aria-label="Main Navigation">
+        <a href="#hero" class="nav-brand">NORN KIMHENG</a>
+
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#contact" class="nav-cta-mini">Let's Talk ↗</a>
+      </nav>
+
+      <button
+        type="button"
+        class="hamburger-btn"
+        id="hamburgerBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="#about">About <span>↗</span></a></li>
+        <li><a href="#achievements">Achievements <span>↗</span></a></li>
+        <li><a href="#skills">Skills <span>↗</span></a></li>
+        <li><a href="#projects">Projects <span>↗</span></a></li>
+        <li><a href="#contact">Contact <span>↗</span></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       1. HERO SECTION (Light #F2F5F8)
+       ====================================================================== -->
+  <section id="hero" class="section section-light hero">
+    <!-- Subtle Light Topographic Contour Layer -->
+    <div class="topo-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <g stroke="rgba(10, 17, 40, 0.06)" stroke-width="1.25">
+          <path d="M-120 120 C 120 180, 290 40, 520 140 C 740 235, 620 460, 410 530 C 190 605, 80 480, -140 520" />
+          <path d="M-160 40 C 140 120, 340 -30, 610 90 C 860 205, 730 510, 470 600 C 210 690, 60 540, -180 600" />
+          <path d="M-90 210 C 110 250, 240 130, 420 210 C 590 285, 510 430, 350 470 C 180 515, 90 415, -110 435" />
+          <path d="M1560 90 C 1320 140, 1170 280, 1210 460 C 1250 640, 1410 730, 1590 710" />
+          <path d="M1590 10 C 1290 70, 1080 250, 1130 480 C 1180 710, 1380 820, 1610 790" />
+          <path d="M160 940 C 340 770, 560 720, 770 790 C 980 860, 1130 780, 1320 930" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="container">
+      <h1 class="display-title hero-name">NORN KIMHENG</h1>
+
+      <!-- Centered Interactive Portrait Stage -->
+      <div class="portrait-stage-wrap">
+        <div class="portrait-stage" id="portraitStage">
+          <div class="aura-ring" aria-hidden="true"></div>
+          <div class="aura-orbit" aria-hidden="true"></div>
+
+          <div class="portrait-frame">
+            <!-- Default Studio Vector Portrait (Dark Suit + Royal Blue Tie) -->
+            <svg
+              id="defaultPortraitSvg"
+              viewBox="0 0 360 400"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Studio vector portrait of Norn Kimheng in a dark suit and royal blue tie"
+            >
+              <defs>
+                <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1E2433" />
+                  <stop offset="60%" stop-color="#111521" />
+                  <stop offset="100%" stop-color="#090C15" />
+                </linearGradient>
+                <linearGradient id="tieGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#2563EB" />
+                  <stop offset="100%" stop-color="#1E3A8A" />
+                </linearGradient>
+                <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#F2D1BC" />
+                  <stop offset="100%" stop-color="#DFB296" />
+                </linearGradient>
+                <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#252936" />
+                  <stop offset="100%" stop-color="#0B0D14" />
+                </linearGradient>
+              </defs>
+
+              <!-- Suit & Shoulders -->
+              <path d="M34 400 L45 316 C50 280 88 260 134 248 L180 264 L226 248 C272 260 310 280 315 316 L326 400 Z" fill="url(#suitGrad)" />
+              <!-- Dress Shirt -->
+              <path d="M138 248 L180 376 L222 248 L180 235 Z" fill="#F8FAFC" />
+              <!-- Neck -->
+              <path d="M152 212 L152 256 C152 272 208 272 208 256 L208 212 Z" fill="#D5A68C" />
+              <!-- Collar -->
+              <path d="M152 238 L138 252 L166 286 L180 268 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+              <path d="M208 238 L222 252 L194 286 L180 268 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+              <!-- Royal Blue Tie -->
+              <path d="M168 268 L192 268 L187 292 L173 292 Z" fill="#1E40AF" />
+              <path d="M173 292 L187 292 L201 398 L159 398 Z" fill="url(#tieGrad)" />
+              <!-- Suit Lapels -->
+              <path d="M136 248 L114 270 L132 304 L118 318 L175 400 L180 400 L150 302 Z" fill="#1A2030" />
+              <path d="M224 248 L246 270 L228 304 L242 318 L185 400 L180 400 L210 302 Z" fill="#1A2030" />
+              <!-- Ears -->
+              <ellipse cx="116" cy="166" rx="9" ry="17" fill="#E4B79C" />
+              <ellipse cx="244" cy="166" rx="9" ry="17" fill="#E4B79C" />
+              <!-- Head -->
+              <path d="M119 144 C119 98 145 78 180 78 C215 78 241 98 241 144 C241 196 220 234 180 236 C140 234 119 196 119 144 Z" fill="url(#skinGrad)" />
+              <!-- Hair -->
+              <path d="M115 148 C111 112 122 86 144 74 C162 64 196 62 216 74 C237 86 248 112 245 148 C240 128 232 114 220 107 C208 119 194 123 184 113 C172 124 146 122 132 110 C123 118 118 132 115 148 Z" fill="url(#hairGrad)" />
+              <!-- Eyebrows -->
+              <path d="M137 146 Q151 140 165 145" stroke="#1C1F2A" stroke-width="4" stroke-linecap="round" fill="none" />
+              <path d="M195 145 Q209 140 223 146" stroke="#1C1F2A" stroke-width="4" stroke-linecap="round" fill="none" />
+              <!-- Eyes -->
+              <ellipse cx="151" cy="158" rx="9" ry="5.5" fill="#FFFFFF" />
+              <circle cx="151" cy="158" r="4.2" fill="#2A1D17" />
+              <circle cx="152.5" cy="156.6" r="1.4" fill="#FFFFFF" />
+              <ellipse cx="209" cy="158" rx="9" ry="5.5" fill="#FFFFFF" />
+              <circle cx="209" cy="158" r="4.2" fill="#2A1D17" />
+              <circle cx="210.5" cy="156.6" r="1.4" fill="#FFFFFF" />
+              <!-- Nose & Mouth -->
+              <path d="M180 156 L177 180 C176 184 184 184 183 180" stroke="#C9987B" stroke-width="2" stroke-linecap="round" fill="none" />
+              <path d="M164 202 Q180 209 196 202" stroke="#9C6658" stroke-width="2.5" stroke-linecap="round" fill="none" />
+            </svg>
+
+            <!-- HTML5 Canvas for Uploaded Photo + Blue Background Chroma-Key Removal -->
+            <canvas id="portraitCanvas" aria-label="Uploaded portrait preview"></canvas>
+          </div>
+        </div>
+
+        <!-- Portrait Interactive Controls Toolbar -->
+        <div class="portrait-toolbar">
+          <input type="file" id="photoUploadInput" accept="image/*" hidden />
+          <button type="button" class="tool-btn" id="uploadPhotoBtn">
+            ↑ Upload Photo
+          </button>
+          <button type="button" class="tool-btn" id="removeBlueBtn" disabled title="Upload a blue-background ID photo first">
+            ✦ Remove Blue BG
+          </button>
+          <button type="button" class="tool-btn" id="auraToolbarBtn">
+            ◈ Show Aura
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Column Corner-Bracket Bento Row -->
+      <div class="hero-bento reveal">
+        <div class="bracket-box">
+          <span class="bracket-bl"></span>
+          <span class="bracket-br"></span>
+          <p class="mono-label text-teal">CURRENTLY</p>
+          <h2 class="bento-title">ITE STUDENT<br />(YEAR 2)</h2>
+          <p class="bento-sub">Royal University of Phnom Penh (RUPP)</p>
+        </div>
+
+        <div class="bracket-box">
+          <span class="bracket-bl"></span>
+          <span class="bracket-br"></span>
+          <p class="mono-label text-teal">LATEST PROJECT</p>
+          <h2 class="bento-title">AML GRAPH<br />LEARNING</h2>
+          <p class="bento-sub">Python &amp; Neo4j, 2026</p>
+          <!-- Minimalist SVG Sparkline -->
+          <div class="sparkline-wrap" aria-hidden="true">
+            <svg viewBox="0 0 180 34" fill="none">
+              <path
+                d="M4 30 C 26 20, 44 6, 62 7 C 82 8, 96 17, 118 18 C 142 19, 158 24, 176 30"
+                stroke="#0A1128"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <circle cx="62" cy="7" r="3" fill="#0D7A8A" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Corner-Bracket AT A GLANCE Strip -->
+      <div class="bracket-box glance-box reveal" id="glanceBox">
+        <span class="bracket-bl"></span>
+        <span class="bracket-br"></span>
+        <p class="mono-label text-teal">AT A GLANCE</p>
+        <div class="glance-grid">
+          <div>
+            <p class="mono-label text-muted">PROJECTS</p>
+            <p class="glance-num" data-count="9" data-suffix="+">0+</p>
+          </div>
+          <div>
+            <p class="mono-label text-muted">SKILL AREAS</p>
+            <p class="glance-num" data-count="4" data-suffix="">0</p>
+          </div>
+          <div>
+            <p class="mono-label text-muted">LANGUAGES</p>
+            <p class="glance-num" data-count="5" data-suffix="+">0+</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Hero Bar -->
+      <div class="hero-footer-bar reveal">
+        <div class="hero-meta-list">
+          <div class="hero-meta-item">
+            <span class="text-teal">◉</span>
+            <span>PHNOM PENH, CAMBODIA</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="text-teal">&lt;/&gt;</span>
+            <span>DATA, FULL-STACK &amp; SYSTEMS</span>
+          </div>
+        </div>
+
+        <button type="button" class="aura-switch-btn" id="heroAuraSwitch">
+          <span class="aura-switch-icon">✦</span>
+          <div>
+            <div class="mono-label" id="heroAuraLabel">SHOW AURA</div>
+            <div class="text-muted" style="font-size: 0.78rem;">Switch portrait</div>
+          </div>
+        </button>
+
+        <a href="#projects" class="view-projects-btn">
+          <span>VIEW PROJECTS</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       2. ABOUT SECTION (Deep Midnight Navy #070B1E)
+       ====================================================================== -->
+  <section id="about" class="section section-dark">
+    <div class="topo-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <g stroke="rgba(255, 255, 255, 0.05)" stroke-width="1.25">
+          <path d="M-120 120 C 120 180, 290 40, 520 140 C 740 235, 620 460, 410 530" />
+          <path d="M1560 90 C 1320 140, 1170 280, 1210 460 C 1250 640, 1410 730, 1590 710" />
+          <path d="M160 940 C 340 770, 560 720, 770 790 C 980 860, 1130 780, 1320 930" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="display-title section-title">ABOUT</h2>
+        <p class="mono-label text-gold">WHO I AM</p>
+        <p class="mono-label text-light-muted" style="margin-top: 0.25rem;">PHNOM PENH, CAMBODIA</p>
+      </div>
+
+      <div class="about-copy reveal">
+        <p class="about-lead">
+          I'm a second-year Information Technology Engineering (ITE) student at the Royal University of Phnom Penh (RUPP). I'm interested in where Data Science, Data Engineering, and Full-Stack Development meet.
+        </p>
+        <p class="about-sub">
+          Clean architectures tell stories, and so does clean data. My work connects analytical pipelines and graph datasets with responsive, production-ready web interfaces.
+        </p>
+      </div>
+
+      <div class="about-grid reveal">
+        <div class="bracket-box dark-box">
+          <span class="bracket-bl"></span>
+          <span class="bracket-br"></span>
+          <p class="mono-label text-gold">STUDYING</p>
+          <p class="about-card-val">Information Technology Engineering, Year 2, RUPP</p>
+        </div>
+
+        <div class="bracket-box dark-box">
+          <span class="bracket-bl"></span>
+          <span class="bracket-br"></span>
+          <p class="mono-label text-gold">SPECIALTIES</p>
+          <p class="about-card-val">Data Science, Data Analysis, Data Engineering &amp; Full-Stack Web</p>
+        </div>
+
+        <div class="bracket-box dark-box">
+          <span class="bracket-bl"></span>
+          <span class="bracket-br"></span>
+          <p class="mono-label text-gold">CORE LANGUAGES</p>
+          <p class="about-card-val">C, C++, Python, Java, JavaScript, PHP &amp; PostgreSQL</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. ACHIEVEMENTS & HIGHLIGHTS SECTION (Light #F2F5F8)
+       ====================================================================== -->
+  <section id="achievements" class="section section-light">
+    <div class="topo-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <g stroke="rgba(10, 17, 40, 0.055)" stroke-width="1.2">
+          <path d="M-120 200 C 160 250, 320 90, 560 190 C 780 280, 680 510, 440 570" />
+          <path d="M1560 120 C 1300 180, 1140 310, 1190 500 C 1240 680, 1400 760, 1590 740" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="display-title section-title">ACHIEVEMENTS</h2>
+        <p class="mono-label text-teal">RESEARCH, CTF &amp; HIGHLIGHTS</p>
+      </div>
+
+      <div class="bracket-box carousel-card reveal">
+        <span class="bracket-bl"></span>
+        <span class="bracket-br"></span>
+
+        <div class="carousel-layout">
+          <!-- Visual Stage -->
+          <div class="carousel-visual-wrap">
+            <div class="chamfer-ribbon carousel-ribbon" id="slideRibbon">RESEARCH</div>
+            <div class="carousel-banner" id="slideVisual"></div>
+
+            <div class="carousel-controls">
+              <button type="button" class="carousel-arrow" id="prevSlideBtn" aria-label="Previous highlight">‹</button>
+              <div class="carousel-dots" id="slideDots"></div>
+              <button type="button" class="carousel-arrow" id="nextSlideBtn" aria-label="Next highlight">›</button>
+            </div>
+          </div>
+
+          <!-- Content & Metadata -->
+          <div>
+            <p class="mono-label text-teal" id="slideEyebrow">FEATURED HIGHLIGHT</p>
+            <h3 class="display-title highlight-title" id="slideTitle">AML GRAPH HARMONIZATION</h3>
+            <p class="highlight-subtitle" id="slideSubtitle">MULTI-DATASET RESEARCH</p>
+            <p class="highlight-desc" id="slideDesc"></p>
+
+            <div class="highlight-meta">
+              <div>
+                <p class="mono-label text-muted">EVENT</p>
+                <p class="meta-val" id="slideEvent"></p>
+              </div>
+              <div>
+                <p class="mono-label text-muted">DATE</p>
+                <p class="meta-val" id="slideDate"></p>
+              </div>
+              <div>
+                <p class="mono-label text-muted">ROLE</p>
+                <p class="meta-val" id="slideRole"></p>
+              </div>
+            </div>
+
+            <div class="tag-row" id="slideTags"></div>
+
+            <div class="highlight-actions">
+              <button type="button" class="btn-chamfer" id="readDetailsBtn">
+                READ DETAILS ↗
+              </button>
+              <button type="button" class="link-underline" id="nextHighlightLink">
+                NEXT HIGHLIGHT
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. SKILLS SECTION (Light #F2F5F8)
+       ====================================================================== -->
+  <section id="skills" class="section section-light" style="border-top: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="display-title section-title">SKILLS</h2>
+        <p class="mono-label text-teal">WHAT I WORK WITH</p>
+        <p class="mono-label text-muted" style="margin-top: 0.2rem;">4 AREAS</p>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. PROJECTS SECTION (Light #F2F5F8)
+       ====================================================================== -->
+  <section id="projects" class="section section-light" style="border-top: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="projects-top reveal">
+        <div>
+          <h2 class="display-title section-title">PROJECTS</h2>
+          <p class="mono-label text-teal">SELECTED WORK</p>
+        </div>
+
+        <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-filter="ALL">ALL</button>
+          <button type="button" class="filter-btn" data-filter="DATA & AI">DATA &amp; AI</button>
+          <button type="button" class="filter-btn" data-filter="FULL-STACK">FULL-STACK</button>
+          <button type="button" class="filter-btn" data-filter="SYSTEMS & C/C++">SYSTEMS &amp; C/C++</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. CONTACT & FOOTER SECTION (Deep Midnight Navy #070B1E)
+       ====================================================================== -->
+  <footer id="contact" class="section section-dark">
+    <div class="topo-bg" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <g stroke="rgba(255, 255, 255, 0.05)" stroke-width="1.2">
+          <path d="M-100 180 C 140 220, 320 70, 560 170 C 780 260, 670 480, 420 550" />
+          <path d="M1560 110 C 1310 170, 1150 300, 1200 490 C 1250 670, 1410 760, 1590 730" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="container">
+      <div class="reveal">
+        <p class="mono-label text-gold">GET IN TOUCH</p>
+        <h2 class="display-title section-title" style="margin-top: 0.35rem;">LET'S WORK.</h2>
+      </div>
+
+      <div class="bracket-box dark-box reveal" style="margin-top: 1.5rem; padding: 1.65rem;">
+        <span class="bracket-bl"></span>
+        <span class="bracket-br"></span>
+
+        <div class="contact-grid">
+          <!-- Direct Links & Copy Email -->
+          <div class="contact-links">
+            <p class="text-light-muted" style="font-size: 0.95rem;">
+              Open for data science research, data engineering internships, full-stack web projects, and CTF collaborations.
+            </p>
+
+            <div class="email-row">
+              <div>
+                <p class="mono-label text-light-muted">DIRECT EMAIL</p>
+                <p style="font-weight: 500; margin-top: 0.2rem;">nornkimheng@example.com</p>
+              </div>
+              <button type="button" class="copy-btn" id="copyEmailBtn">Copy Email</button>
+            </div>
+
+            <div class="social-grid">
+              <a href="https://github.com" target="_blank" rel="noreferrer" class="social-btn">
+                <span>GitHub</span><span>↗</span>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="social-btn">
+                <span>LinkedIn</span><span>↗</span>
+              </a>
+              <a href="https://t.me" target="_blank" rel="noreferrer" class="social-btn">
+                <span>Telegram</span><span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Client-Side Validated Message Form -->
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-field">
+              <label for="senderName" class="mono-label text-light-muted">NAME</label>
+              <input type="text" id="senderName" class="form-input" placeholder="Your name" required />
+            </div>
+            <div class="form-field">
+              <label for="senderEmail" class="mono-label text-light-muted">EMAIL</label>
+              <input type="email" id="senderEmail" class="form-input" placeholder="you@example.com" required />
+            </div>
+            <div class="form-field">
+              <label for="senderMessage" class="mono-label text-light-muted">MESSAGE</label>
+              <textarea id="senderMessage" class="form-textarea" placeholder="Tell me about your project or opportunity..." required></textarea>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+              <button type="submit" class="btn-chamfer">SEND MESSAGE ↗</button>
+              <p class="form-status" id="formStatus" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 NORN KIMHENG · PHNOM PENH, CAMBODIA</span>
+        <a href="#hero" class="text-gold">BACK TO TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       DETAIL MODAL (Shared for Achievements & Projects)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="bracket-box" style="background: rgba(255,255,255,0.92);">
+        <span class="bracket-bl"></span>
+        <span class="bracket-br"></span>
+
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+
+        <span class="chamfer-ribbon" id="modalCategory" style="font-size: 0.85rem; padding: 0.3rem 0.7rem;">CATEGORY</span>
+        <h3 class="display-title" id="modalTitle" style="font-size: 2.25rem; margin-top: 0.75rem;"></h3>
+        <p class="mono-label text-teal" id="modalSubtitle" style="margin-top: 0.25rem;"></p>
+
+        <div style="margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
+          <p class="mono-label text-muted">OVERVIEW</p>
+          <p id="modalOverview" style="margin-top: 0.45rem; font-size: 0.94rem; color: var(--ink-muted);"></p>
+        </div>
+
+        <div style="margin-top: 1.15rem;">
+          <p class="mono-label text-muted">ARCHITECTURE &amp; HIGHLIGHTS</p>
+          <ul class="modal-list" id="modalPoints"></ul>
+        </div>
+
+        <div style="margin-top: 1.25rem;">
+          <p class="mono-label text-muted">TECH STACK</p>
+          <div class="tag-row" id="modalStack"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       VANILLA JAVASCRIPT (Zero External Dependencies)
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. DATA: ACHIEVEMENTS, SKILLS, PROJECTS
+         -------------------------------------------------------------------- */
+      const ACHIEVEMENTS = [
+        {
+          ribbon: 'RESEARCH',
+          eyebrow: 'DATA SCIENCE & GRAPH ML',
+          title: 'AML GRAPH HARMONIZATION',
+          subtitle: 'MULTI-DATASET RESEARCH',
+          desc: 'Building multi-dataset joint training and dataset harmonization pipelines across SAML-D, IBM AMLworld, and UnionPay datasets using Python, PyTorch Geometric, and Dockerized Neo4j.',
+          event: 'Faculty of Engineering, RUPP',
+          date: 'Nov 2026',
+          role: 'Researcher',
+          tags: ['DATA SCIENCE', 'GRAPH ML', 'NEO4J'],
+          overview:
+            'Financial Anti-Money Laundering (AML) benchmarks differ in node schemas, edge attributes, and temporal granularity. This research harmonizes SAML-D, IBM AMLworld, and UnionPay transaction graphs into a unified Neo4j & PyTorch Geometric workflow.',
+          points: [
+            'Containerized Neo4j graph database ingestion for multi-million-edge transaction graphs.',
+            'Automated Python feature normalization and unified schema mapping across datasets.',
+            'PyTorch Geometric GNN training loop evaluating cross-dataset generalization.'
+          ],
+          visualSvg: `
+            <svg viewBox="0 0 460 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="rgba(56,189,248,0.16)" stroke-width="1">
+                <line x1="0" y1="55" x2="460" y2="55"/><line x1="0" y1="110" x2="460" y2="110"/><line x1="0" y1="165" x2="460" y2="165"/>
+                <line x1="115" y1="0" x2="115" y2="220"/><line x1="230" y1="0" x2="230" y2="220"/><line x1="345" y1="0" x2="345" y2="220"/>
+              </g>
+              <g stroke="#334155" stroke-width="1.8">
+                <line x1="70" y1="68" x2="160" y2="115"/><line x1="80" y1="160" x2="160" y2="115"/>
+                <line x1="345" y1="108" x2="410" y2="62"/><line x1="345" y1="108" x2="402" y2="162"/>
+              </g>
+              <g stroke="#F4C83D" stroke-width="2.4" stroke-dasharray="6 5">
+                <line x1="160" y1="115" x2="245" y2="62"/><line x1="245" y1="62" x2="345" y2="108"/>
+                <line x1="345" y1="108" x2="252" y2="158"/><line x1="252" y1="158" x2="160" y2="115"/>
+              </g>
+              <circle cx="70" cy="68" r="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+              <circle cx="80" cy="160" r="7" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+              <circle cx="160" cy="115" r="11" fill="#0D7A8A" stroke="#F4C83D" stroke-width="2.5"/>
+              <circle cx="245" cy="62" r="10" fill="#0D7A8A" stroke="#F4C83D" stroke-width="2.5"/>
+              <circle cx="252" cy="158" r="10" fill="#0D7A8A" stroke="#F4C83D" stroke-width="2.5"/>
+              <circle cx="345" cy="108" r="12" fill="#F4C83D" stroke="#FFFFFF" stroke-width="2"/>
+              <circle cx="410" cy="62" r="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+              <circle cx="402" cy="162" r="7" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+              <text x="24" y="28" fill="#94A3B8" font-size="11" font-family="JetBrains Mono, monospace">NEO4J · SAML-D · PYTORCH GEOMETRIC</text>
+            </svg>`
+        },
+        {
+          ribbon: 'TEAM LEAD',
+          eyebrow: 'CYBERSECURITY INITIATIVE',
+          title: 'NEON PHANTOM [NPHN]',
+          subtitle: 'CYBERSECURITY CTF TEAM',
+          desc: 'Organized and trained a student Capture The Flag team solving web exploitation, cryptography, forensics, and Linux challenges on Ubuntu.',
+          event: 'SLAY CTF & Labs',
+          date: 'Nov 2026',
+          role: 'Organizer',
+          tags: ['CYBERSECURITY', 'LINUX', 'CTF'],
+          overview:
+            'Neon Phantom ([NPHN]) is an ITE student cybersecurity squad focused on practical offensive and defensive security labs, collaborative CTF problem solving, and Linux mastery.',
+          points: [
+            'Led weekly hands-on labs covering web exploitation, cryptography, forensics, and Bash automation.',
+            'Standardized Ubuntu Linux & Kali security workflows for rapid competition readiness.',
+            'Documented repeatable CTF write-ups and reconnaissance checklists for team members.'
+          ],
+          visualSvg: `
+            <svg viewBox="0 0 460 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <rect x="44" y="34" width="372" height="152" rx="8" fill="#0D1430" stroke="rgba(255,255,255,0.18)"/>
+              <circle cx="64" cy="52" r="4" fill="#F43F5E"/><circle cx="78" cy="52" r="4" fill="#F4C83D"/><circle cx="92" cy="52" r="4" fill="#10B981"/>
+              <text x="115" y="55" fill="#94A3B8" font-size="10" font-family="JetBrains Mono, monospace">nphn@ubuntu:~/slay-ctf</text>
+              <line x1="44" y1="68" x2="416" y2="68" stroke="rgba(255,255,255,0.1)"/>
+              <text x="62" y="96" fill="#0D7A8A" font-size="12" font-family="JetBrains Mono, monospace">$ nmap -sC -sV --squad neon-phantom</text>
+              <text x="62" y="120" fill="#CBD5E1" font-size="11" font-family="JetBrains Mono, monospace">[+] Web · Crypto · Forensics · Linux</text>
+              <text x="62" y="146" fill="#F4C83D" font-size="12" font-family="JetBrains Mono, monospace">flag{n30n_ph4nt0m_rupp_ctf}</text>
+            </svg>`
+        },
+        {
+          ribbon: 'SHIPPED',
+          eyebrow: 'FULL-STACK APPLICATION',
+          title: 'LEARN-HUB LMS',
+          subtitle: 'FULL-STACK WEB PLATFORM',
+          desc: 'Full-stack Learning Management System designed for beginner programming students using React.js, Tailwind CSS, PHP Laravel REST API, and PostgreSQL.',
+          event: 'ITE Software Project, RUPP',
+          date: '2026',
+          role: 'Full-Stack Developer',
+          tags: ['ED-TECH', 'LARAVEL', 'REACT'],
+          overview:
+            'Learn-Hub is an end-to-end Learning Management System crafted to guide beginner programmers through structured lessons, coding exercises, and real-time progress tracking.',
+          points: [
+            'Responsive React.js & Tailwind CSS student portal with clean lesson navigation.',
+            'Secure PHP Laravel REST API handling authentication, courses, and submissions.',
+            'Normalized PostgreSQL relational schema built for fast queries and analytics.'
+          ],
+          visualSvg: `
+            <svg viewBox="0 0 460 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <rect x="40" y="30" width="380" height="160" rx="8" fill="#0E1736" stroke="rgba(255,255,255,0.16)"/>
+              <rect x="40" y="30" width="96" height="160" rx="8" fill="#0A1128"/>
+              <rect x="56" y="54" width="64" height="10" rx="3" fill="#0D7A8A"/>
+              <rect x="56" y="78" width="54" height="7" rx="3" fill="#334155"/>
+              <rect x="56" y="96" width="60" height="7" rx="3" fill="#334155"/>
+              <rect x="56" y="114" width="48" height="7" rx="3" fill="#334155"/>
+              <rect x="156" y="52" width="240" height="44" rx="5" fill="rgba(13,122,138,0.22)" stroke="#0D7A8A"/>
+              <text x="170" y="79" fill="#FFFFFF" font-size="12" font-family="JetBrains Mono, monospace">LEARN-HUB · LARAVEL + POSTGRES</text>
+              <rect x="156" y="110" width="112" height="58" rx="5" fill="rgba(255,255,255,0.06)"/>
+              <rect x="284" y="110" width="112" height="58" rx="5" fill="rgba(244,200,61,0.14)" stroke="#F4C83D"/>
+              <text x="298" y="144" fill="#F4C83D" font-size="13" font-family="JetBrains Mono, monospace">98% DONE</text>
+            </svg>`
+        }
+      ];
+
+      const SKILLS = [
+        {
+          eyebrow: 'DATA',
+          title: 'DATA SCIENCE & ENGINEERING',
+          desc: 'Turning messy datasets and transaction graphs into structured pipelines, statistical models, and clear visual insights.',
+          items: [
+            { name: 'Python', color: '#3776AB' },
+            { name: 'Pandas', color: '#150458' },
+            { name: 'NumPy', color: '#4DABCF' },
+            { name: 'PyTorch', color: '#EE4C2C' },
+            { name: 'Matplotlib', color: '#11557C' },
+            { name: 'PostgreSQL', color: '#336791' },
+            { name: 'Neo4j', color: '#008CC1' },
+            { name: 'SPSS & Excel', color: '#1D6F42' }
+          ]
+        },
+        {
+          eyebrow: 'BUILD',
+          title: 'FULL-STACK DEVELOPMENT',
+          desc: 'Building responsive web applications end to end, from modern frontend interfaces to scalable backend APIs and SQL databases.',
+          items: [
+            { name: 'HTML5', color: '#E34F26' },
+            { name: 'CSS3', color: '#1572B6' },
+            { name: 'JavaScript', color: '#D4B300' },
+            { name: 'ReactJS', color: '#00B4D8' },
+            { name: 'Tailwind CSS', color: '#06B6D4' },
+            { name: 'PHP', color: '#777BB4' },
+            { name: 'Laravel', color: '#FF2D20' },
+            { name: 'Node.js', color: '#539E43' },
+            { name: 'PostgreSQL', color: '#336791' }
+          ]
+        },
+        {
+          eyebrow: 'CODE',
+          title: 'PROGRAMMING LANGUAGES',
+          desc: 'Strong computer science fundamentals across systems programming, object-oriented design, scripting, and relational queries.',
+          items: [
+            { name: 'C', color: '#659AD2' },
+            { name: 'C++', color: '#00599C' },
+            { name: 'Python', color: '#3776AB' },
+            { name: 'Java', color: '#E76F00' },
+            { name: 'JavaScript', color: '#D4B300' },
+            { name: 'PHP', color: '#777BB4' },
+            { name: 'SQL', color: '#0D7A8A' }
+          ]
+        },
+        {
+          eyebrow: 'TOOLS',
+          title: 'CLOUD, DEVOPS & WORKFLOW',
+          desc: 'The infrastructure, containers, version control, and Linux environments powering local research and shipped apps.',
+          items: [
+            { name: 'Docker', color: '#2496ED' },
+            { name: 'Git', color: '#F05032' },
+            { name: 'GitHub', color: '#0A1128' },
+            { name: 'Ubuntu Linux', color: '#E95420' },
+            { name: 'Supabase', color: '#3ECF8E' },
+            { name: 'Vercel', color: '#0A1128' },
+            { name: 'Firebase', color: '#FFA000' },
+            { name: 'Postman', color: '#FF6C37' }
+          ]
+        }
+      ];
+
+      const PROJECTS = [
+        {
+          title: 'AML Graph Harmonization Pipeline',
+          category: 'DATA & AI',
+          year: '2026',
+          shortDesc: 'Multi-dataset Anti-Money Laundering graph ingestion and joint GNN training pipeline.',
+          stack: ['Python', 'PyTorch', 'Neo4j', 'Docker'],
+          overview:
+            'Harmonizes heterogeneous financial transaction datasets (SAML-D, IBM AMLworld, UnionPay) into a containerized Neo4j graph store and exports standardized PyTorch Geometric tensors.',
+          points: [
+            'Dockerized Neo4j graph database with automated batch Cypher ingestion.',
+            'Unified node/edge feature engineering across multiple AML benchmarks.',
+            'Modular PyTorch Geometric training pipeline for illicit cycle detection.'
+          ]
+        },
+        {
+          title: 'Learn-Hub Programming LMS',
+          category: 'FULL-STACK',
+          year: '2026',
+          shortDesc: 'Full-stack Learning Management System engineered for beginner programming students.',
+          stack: ['ReactJS', 'Laravel', 'PHP', 'PostgreSQL'],
+          overview:
+            'Decoupled full-stack web platform pairing a responsive ReactJS frontend with a PHP Laravel REST API and PostgreSQL database.',
+          points: [
+            'Structured course tracks, lesson modules, and student progress dashboards.',
+            'Token-authenticated Laravel backend with clean request validation.',
+            'Normalized PostgreSQL schema for courses, enrollments, and quizzes.'
+          ]
+        },
+        {
+          title: 'QR Projector Borrowing & AI Bot',
+          category: 'FULL-STACK',
+          year: '2026',
+          shortDesc: 'QR-based campus projector tracking system enhanced with a Gemini AI assistant.',
+          stack: ['ReactJS', 'Node.js', 'PostgreSQL', 'Gemini API'],
+          overview:
+            'Streamlines borrowing and returning faculty projectors via instant QR scans, backed by Node.js, PostgreSQL, and a natural-language Gemini API assistant.',
+          points: [
+            'Fast QR check-out/check-in workflow with live equipment status.',
+            'Gemini API chatbot for querying room assignments and return history.',
+            'PostgreSQL audit log preventing equipment conflicts.'
+          ]
+        },
+        {
+          title: 'Linear Algebra Image Processor',
+          category: 'DATA & AI',
+          year: '2026',
+          shortDesc: 'Matrix-based image transformation and 2D convolution kernel engine built from scratch.',
+          stack: ['Python', 'NumPy', 'Convolution Kernels'],
+          overview:
+            'Pure NumPy implementation demonstrating how linear algebra and 2D spatial convolution kernels manipulate RGB image matrices.',
+          points: [
+            'Affine rotations, reflections, and brightness/contrast matrix scaling.',
+            'Custom 2D convolution kernels for Gaussian blur, sharpening, and edge detection.',
+            'Visual side-by-side comparison and pixel histogram analysis.'
+          ]
+        },
+        {
+          title: 'C++ OOP LMS & Market Sales System',
+          category: 'SYSTEMS & C/C++',
+          year: '2026',
+          shortDesc: 'Object-oriented C++ console applications with persistent fstream file storage.',
+          stack: ['C++', 'OOP', 'File I/O fstream'],
+          overview:
+            'Console-based management engines applying C++ encapsulation, inheritance, STL containers, and durable fstream serialization.',
+          points: [
+            'Student course tracking, automated GPA calculation, and ranking.',
+            'Market inventory CRUD, billing totals, and persistent fstream records.',
+            'Robust input validation and modular class hierarchy.'
+          ]
+        },
+        {
+          title: 'Automated Fire & Smoke Detection',
+          category: 'SYSTEMS & C/C++',
+          year: '2026',
+          shortDesc: 'Embedded Arduino safety prototype integrating IR, flame, and smoke sensors.',
+          stack: ['Arduino', 'C/C++', 'IR/Flame/Smoke Sensors'],
+          overview:
+            'Real-time embedded hardware safety system fusing multiple analog/digital environmental sensors to trigger rapid alerts with low false positives.',
+          points: [
+            'Multi-sensor polling across IR, flame, and smoke/gas modules.',
+            'Threshold-calibrated C/C++ firmware with audible/visual alarm states.',
+            'Circuit schematic verified in simulation prior to breadboard assembly.'
+          ]
+        }
+      ];
+
+      /* --------------------------------------------------------------------
+         2. HELPER: TOAST NOTIFICATION
+         -------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toastMsg');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      /* --------------------------------------------------------------------
+         3. NAVBAR SCROLL & MOBILE DRAWER
+         -------------------------------------------------------------------- */
+      const navPill = document.getElementById('navPill');
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          navPill.classList.toggle('scrolled', window.scrollY > 20);
+        },
+        { passive: true }
+      );
+
+      hamburgerBtn.addEventListener('click', () => {
+        const isOpen = hamburgerBtn.classList.toggle('open');
+        mobileDrawer.classList.toggle('open', isOpen);
+        hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          hamburgerBtn.classList.remove('open');
+          mobileDrawer.classList.remove('open');
+          hamburgerBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         4. HERO PORTRAIT: UPLOAD, BLUE BG CHROMA-KEY REMOVAL & AURA TOGGLE
+         -------------------------------------------------------------------- */
+      const portraitStage = document.getElementById('portraitStage');
+      const defaultPortraitSvg = document.getElementById('defaultPortraitSvg');
+      const portraitCanvas = document.getElementById('portraitCanvas');
+      const ctx = portraitCanvas.getContext('2d', { willReadFrequently: true });
+
+      const photoUploadInput = document.getElementById('photoUploadInput');
+      const uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
+      const removeBlueBtn = document.getElementById('removeBlueBtn');
+      const auraToolbarBtn = document.getElementById('auraToolbarBtn');
+      const heroAuraSwitch = document.getElementById('heroAuraSwitch');
+      const heroAuraLabel = document.getElementById('heroAuraLabel');
+
+      let uploadedImageObj = null;
+      let removeBlueActive = false;
+      let auraActive = false;
+
+      /**
+       * Renders the uploaded image onto the HTML5 <canvas>.
+       * When removeBlueActive is true, applies a smooth chroma-key pass that
+       * strips solid blue ID-photo backgrounds into alpha transparency.
+       */
+      function renderPortraitCanvas() {
+        if (!uploadedImageObj) return;
+
+        const targetW = 360;
+        const targetH = 400;
+        portraitCanvas.width = targetW;
+        portraitCanvas.height = targetH;
+
+        // Cover-fit crop (top-aligned for portraits)
+        const imgRatio = uploadedImageObj.width / uploadedImageObj.height;
+        const canvasRatio = targetW / targetH;
+        let drawW, drawH, offsetX, offsetY;
+
+        if (imgRatio > canvasRatio) {
+          drawH = targetH;
+          drawW = targetH * imgRatio;
+          offsetX = (targetW - drawW) / 2;
+          offsetY = 0;
+        } else {
+          drawW = targetW;
+          drawH = targetW / imgRatio;
+          offsetX = 0;
+          offsetY = 0;
+        }
+
+        ctx.clearRect(0, 0, targetW, targetH);
+        ctx.drawImage(uploadedImageObj, offsetX, offsetY, drawW, drawH);
+
+        if (removeBlueActive) {
+          const frame = ctx.getImageData(0, 0, targetW, targetH);
+          const data = frame.data;
+
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+
+            // Detect bright/vivid blue ID-photo background pixels while preserving dark navy suits & darker ties
+            const blueDominance = b - Math.max(r, g);
+            if (b > 135 && blueDominance > 38 && r < 110) {
+              data[i + 3] = 0; // Fully transparent
+            } else if (b > 115 && blueDominance > 22 && r < 120) {
+              // Soft edge feathering to reduce blue fringe
+              const alphaFactor = Math.max(0, 1 - (blueDominance - 22) / 24);
+              data[i + 3] = Math.round(data[i + 3] * alphaFactor);
+            }
+          }
+          ctx.putImageData(frame, 0, 0);
+        }
+
+        defaultPortraitSvg.style.display = 'none';
+        portraitCanvas.style.display = 'block';
+        removeBlueBtn.disabled = false;
+      }
+
+      function loadPortraitDataUrl(dataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          uploadedImageObj = img;
+          renderPortraitCanvas();
+        };
+        img.src = dataUrl;
+      }
+
+      // Restore persisted portrait from localStorage if available
+      try {
+        const savedPortrait = localStorage.getItem('nk_portfolio_portrait');
+        if (savedPortrait) {
+          loadPortraitDataUrl(savedPortrait);
+        }
+      } catch (_) {
+        // Ignore storage restrictions
+      }
+
+      uploadPhotoBtn.addEventListener('click', () => {
+        photoUploadInput.click();
+      });
+
+      photoUploadInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          loadPortraitDataUrl(dataUrl);
+          showToast('Portrait uploaded! Click "Remove Blue BG" if using an ID photo.');
+
+          // Persist in localStorage if under ~1.8MB
+          try {
+            if (dataUrl.length < 1800000) {
+              localStorage.setItem('nk_portfolio_portrait', dataUrl);
+            }
+          } catch (_) {
+            // Quota exceeded; still works in memory
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      removeBlueBtn.addEventListener('click', () => {
+        if (!uploadedImageObj) return;
+        removeBlueActive = !removeBlueActive;
+        removeBlueBtn.classList.toggle('active', removeBlueActive);
+        renderPortraitCanvas();
+        showToast(removeBlueActive ? 'Blue background removed via Canvas.' : 'Original photo restored.');
+      });
+
+      function toggleAura() {
+        auraActive = !auraActive;
+        portraitStage.classList.toggle('aura-active', auraActive);
+        auraToolbarBtn.classList.toggle('active', auraActive);
+        heroAuraSwitch.classList.toggle('active', auraActive);
+        heroAuraLabel.textContent = auraActive ? 'AURA ACTIVE' : 'SHOW AURA';
+      }
+
+      auraToolbarBtn.addEventListener('click', toggleAura);
+      heroAuraSwitch.addEventListener('click', toggleAura);
+
+      /* --------------------------------------------------------------------
+         5. ACHIEVEMENTS CAROUSEL
+         -------------------------------------------------------------------- */
+      let currentSlide = 0;
+      const slideRibbon = document.getElementById('slideRibbon');
+      const slideVisual = document.getElementById('slideVisual');
+      const slideEyebrow = document.getElementById('slideEyebrow');
+      const slideTitle = document.getElementById('slideTitle');
+      const slideSubtitle = document.getElementById('slideSubtitle');
+      const slideDesc = document.getElementById('slideDesc');
+      const slideEvent = document.getElementById('slideEvent');
+      const slideDate = document.getElementById('slideDate');
+      const slideRole = document.getElementById('slideRole');
+      const slideTags = document.getElementById('slideTags');
+      const slideDots = document.getElementById('slideDots');
+
+      function renderSlide(index) {
+        const item = ACHIEVEMENTS[index];
+        slideRibbon.textContent = item.ribbon;
+        slideVisual.innerHTML = item.visualSvg;
+        slideEyebrow.textContent = item.eyebrow;
+        slideTitle.textContent = item.title;
+        slideSubtitle.textContent = item.subtitle;
+        slideDesc.textContent = item.desc;
+        slideEvent.textContent = item.event;
+        slideDate.textContent = item.date;
+        slideRole.textContent = item.role;
+
+        slideTags.innerHTML = item.tags
+          .map((t) => `<span class="tag-pill">${t}</span>`)
+          .join('');
+
+        slideDots.innerHTML = ACHIEVEMENTS.map(
+          (_, i) =>
+            `<button type="button" class="carousel-dot ${
+              i === index ? 'active' : ''
+            }" data-slide="${i}" aria-label="Go to slide ${i + 1}"></button>`
+        ).join('');
+
+        slideDots.querySelectorAll('.carousel-dot').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            currentSlide = Number(dot.dataset.slide);
+            renderSlide(currentSlide);
+          });
+        });
+      }
+
+      document.getElementById('prevSlideBtn').addEventListener('click', () => {
+        currentSlide = (currentSlide - 1 + ACHIEVEMENTS.length) % ACHIEVEMENTS.length;
+        renderSlide(currentSlide);
+      });
+
+      function goNextSlide() {
+        currentSlide = (currentSlide + 1) % ACHIEVEMENTS.length;
+        renderSlide(currentSlide);
+      }
+
+      document.getElementById('nextSlideBtn').addEventListener('click', goNextSlide);
+      document.getElementById('nextHighlightLink').addEventListener('click', goNextSlide);
+      document.getElementById('readDetailsBtn').addEventListener('click', () => {
+        const item = ACHIEVEMENTS[currentSlide];
+        openModal({
+          category: item.ribbon,
+          title: item.title,
+          subtitle: `${item.subtitle} · ${item.date}`,
+          overview: item.overview,
+          points: item.points,
+          stack: item.tags
+        });
+      });
+
+      renderSlide(currentSlide);
+
+      /* --------------------------------------------------------------------
+         6. RENDER SKILLS GRID WITH COLORED INLINE SVG ICONS
+         -------------------------------------------------------------------- */
+      const skillsGrid = document.getElementById('skillsGrid');
+
+      function getBadgeIcon(color) {
+        return `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="16" height="16" rx="3.5" fill="${color}" fill-opacity="0.14" stroke="${color}" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="3.2" fill="${color}"/>
+        </svg>`;
+      }
+
+      skillsGrid.innerHTML = SKILLS.map(
+        (group) => `
+          <div class="bracket-box reveal">
+            <span class="bracket-bl"></span>
+            <span class="bracket-br"></span>
+            <p class="mono-label text-teal">${group.eyebrow}</p>
+            <h3 class="display-title skill-card-title">${group.title}</h3>
+            <p class="skill-card-desc">${group.desc}</p>
+            <div class="badge-list">
+              ${group.items
+                .map(
+                  (item) => `
+                <span class="tech-badge">
+                  ${getBadgeIcon(item.color)}
+                  <span>${item.name}</span>
+                </span>`
+                )
+                .join('')}
+            </div>
+          </div>`
+      ).join('');
+
+      /* --------------------------------------------------------------------
+         7. RENDER & FILTER PROJECTS GRID
+         -------------------------------------------------------------------- */
+      const projectsGrid = document.getElementById('projectsGrid');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+
+      function renderProjects(filter) {
+        const list =
+          filter === 'ALL'
+            ? PROJECTS
+            : PROJECTS.filter((p) => p.category === filter);
+
+        projectsGrid.innerHTML = list
+          .map(
+            (proj, idx) => `
+            <article class="bracket-box project-card" data-project-title="${proj.title}">
+              <span class="bracket-bl"></span>
+              <span class="bracket-br"></span>
+              <div>
+                <div class="project-meta-top">
+                  <span class="mono-label text-teal">${proj.category}</span>
+                  <span class="mono-label text-muted">${proj.year}</span>
+                </div>
+                <h3 class="display-title project-title">${proj.title}</h3>
+                <p class="project-desc">${proj.shortDesc}</p>
+              </div>
+              <div>
+                <div class="tag-row" style="margin-top: 1rem;">
+                  ${proj.stack.map((s) => `<span class="tag-pill">${s}</span>`).join('')}
+                </div>
+                <div class="project-footer">
+                  <span class="mono-label text-teal">VIEW DETAILS ↗</span>
+                  <span class="mono-label text-muted">0${idx + 1}</span>
+                </div>
+              </div>
+            </article>`
+          )
+          .join('');
+
+        projectsGrid.querySelectorAll('.project-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const match = PROJECTS.find((p) => p.title === card.dataset.projectTitle);
+            if (match) {
+              openModal({
+                category: match.category,
+                title: match.title,
+                subtitle: `${match.category} · ${match.year}`,
+                overview: match.overview,
+                points: match.points,
+                stack: match.stack
+              });
+            }
+          });
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderProjects(btn.dataset.filter);
+        });
+      });
+
+      renderProjects('ALL');
+
+      /* --------------------------------------------------------------------
+         8. SHARED DETAIL MODAL
+         -------------------------------------------------------------------- */
+      const detailModal = document.getElementById('detailModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      function openModal(data) {
+        document.getElementById('modalCategory').textContent = data.category;
+        document.getElementById('modalTitle').textContent = data.title;
+        document.getElementById('modalSubtitle').textContent = data.subtitle;
+        document.getElementById('modalOverview').textContent = data.overview;
+        document.getElementById('modalPoints').innerHTML = data.points
+          .map((pt) => `<li>${pt}</li>`)
+          .join('');
+        document.getElementById('modalStack').innerHTML = data.stack
+          .map((s) => `<span class="tag-pill">${s}</span>`)
+          .join('');
+
+        detailModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        detailModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      /* --------------------------------------------------------------------
+         9. COPY EMAIL & CONTACT FORM VALIDATION
+         -------------------------------------------------------------------- */
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        const email = 'nornkimheng@example.com';
+        const textarea = document.createElement('textarea');
+        textarea.value = email;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'absolute';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Email copied: ' + email);
+        } catch (_) {
+          showToast('Email: ' + email);
+        }
+        document.body.removeChild(textarea);
+      });
+
+      const contactForm = document.getElementById('contactForm');
+      const formStatus = document.getElementById('formStatus');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const msg = document.getElementById('senderMessage').value.trim();
+
+        if (!name || !email || !msg) {
+          formStatus.style.color = '#F4C83D';
+          formStatus.textContent = 'Please fill in all fields.';
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          formStatus.style.color = '#F4C83D';
+          formStatus.textContent = 'Please enter a valid email address.';
+          return;
+        }
+
+        formStatus.style.color = '#34D399';
+        formStatus.textContent = 'Message sent! Thanks for reaching out.';
+        showToast('Message received — thank you!');
+        contactForm.reset();
+      });
+
+      /* --------------------------------------------------------------------
+         10. SCROLL REVEAL & COUNT-UP ANIMATION (IntersectionObserver)
+         -------------------------------------------------------------------- */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      // Count-up animation for "AT A GLANCE" metrics
+      const glanceBox = document.getElementById('glanceBox');
+      let counted = false;
+
+      const countObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !counted) {
+              counted = true;
+              glanceBox.querySelectorAll('.glance-num').forEach((el) => {
+                const target = Number(el.dataset.count);
+                const suffix = el.dataset.suffix || '';
+                let current = 0;
+                const stepTime = Math.max(40, Math.floor(650 / target));
+                const timer = setInterval(() => {
+                  current += 1;
+                  el.textContent = current + suffix;
+                  if (current >= target) clearInterval(timer);
+                }, stepTime);
+              });
+              countObserver.unobserve(glanceBox);
+            }
+          });
+        },
+        { threshold: 0.3 }
+      );
+
+      countObserver.observe(glanceBox);
+    })();
+  </script>
+</body>
+</html>
